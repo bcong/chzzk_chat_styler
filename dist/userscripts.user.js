@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         CHZZK (치지직) - 채팅 스타일러
 // @namespace    https://github.com/bcong
-// @version      20261103174054
+// @version      20261116173514
 // @author       비콩
 // @description  새로운 채팅 환경
 // @license      MIT
@@ -19,7 +19,7 @@
 // @run-at       document-start
 // ==/UserScript==
 
-(n=>{if(typeof GM_addStyle=="function"){GM_addStyle(n);return}const _=document.createElement("style");_.textContent=n,document.head.append(_)})(` @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css');
+(n=>{if(typeof GM_addStyle=="function"){GM_addStyle(n);return}const t=document.createElement("style");t.textContent=n,document.head.append(t)})(` @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css');
 * {
   -webkit-user-select: none;
   -moz-user-select: none;
@@ -490,7 +490,7 @@ img {
 ._Visible_19el3_45 {
   opacity: 1;
 }
-._OverlayChat_18pdb_1 {
+._OverlayChat_ztgo0_1 {
   position: fixed;
   flex-direction: column;
   z-index: 13000;
@@ -503,51 +503,55 @@ img {
   padding: 8px 4px;
   font-family: "Pretendard";
 }
-._OverlayChat_18pdb_1._View_18pdb_14 {
+._OverlayChat_ztgo0_1._View_ztgo0_14 {
   display: flex;
 }
-._OverlayChat_18pdb_1 ._Chat_18pdb_17 {
+._OverlayChat_ztgo0_1 ._Chat_ztgo0_17 {
   display: flex;
   position: relative;
   z-index: 1;
   text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
 }
-._OverlayChat_18pdb_1 ._Chat_18pdb_17._Sorted_18pdb_23 ._MessageContainer_18pdb_23 {
+._OverlayChat_ztgo0_1 ._Chat_ztgo0_17._Sorted_ztgo0_23 ._MessageContainer_ztgo0_23 {
   display: flex;
   flex-direction: row;
 }
-._OverlayChat_18pdb_1 ._Chat_18pdb_17._Sorted_18pdb_23 ._MessageContainer_18pdb_23 ._Username_18pdb_27 {
+._OverlayChat_ztgo0_1 ._Chat_ztgo0_17._Sorted_ztgo0_23 ._MessageContainer_ztgo0_23 ._Username_ztgo0_27 {
   width: 126px;
 }
-._OverlayChat_18pdb_1 ._Chat_18pdb_17._Sorted_18pdb_23 ._MessageContainer_18pdb_23 ._Message_18pdb_23 {
+._OverlayChat_ztgo0_1 ._Chat_ztgo0_17._Sorted_ztgo0_23 ._MessageContainer_ztgo0_23 ._Message_ztgo0_23 {
   flex: 1;
 }
-._OverlayChat_18pdb_1 ._Chat_18pdb_17 ._MessageContainer_18pdb_23 {
+._OverlayChat_ztgo0_1 ._Chat_ztgo0_17 ._MessageContainer_ztgo0_23 {
   padding: 2px 8px;
   border-radius: 8px;
 }
-._OverlayChat_18pdb_1 ._Chat_18pdb_17 ._MessageContainer_18pdb_23 ._Username_18pdb_27 {
+._OverlayChat_ztgo0_1 ._Chat_ztgo0_17 ._MessageContainer_ztgo0_23 ._Username_ztgo0_27 {
   display: inline-block;
   word-break: break-all;
   white-space: nowrap;
   margin-right: 8px;
 }
-._OverlayChat_18pdb_1 ._Chat_18pdb_17 ._MessageContainer_18pdb_23 ._Username_18pdb_27 p {
+._OverlayChat_ztgo0_1 ._Chat_ztgo0_17 ._MessageContainer_ztgo0_23 ._Username_ztgo0_27 p {
   display: inline;
   vertical-align: top;
   font-weight: 700;
 }
-._OverlayChat_18pdb_1 ._Chat_18pdb_17 ._MessageContainer_18pdb_23 ._Message_18pdb_23 {
+._OverlayChat_ztgo0_1 ._Chat_ztgo0_17 ._MessageContainer_ztgo0_23 ._Message_ztgo0_23 {
   display: inline;
   word-break: break-all;
 }
-._OverlayChat_18pdb_1 ._Chat_18pdb_17 ._MessageContainer_18pdb_23 ._Message_18pdb_23 p {
+._OverlayChat_ztgo0_1 ._Chat_ztgo0_17 ._MessageContainer_ztgo0_23 ._Message_ztgo0_23 p {
   display: inline;
   vertical-align: top;
   font-weight: 500;
   color: #f6f9ff;
 }
-._OverlayChat_18pdb_1 ._Chat_18pdb_17._Background_18pdb_58 ._MessageContainer_18pdb_23 {
+._OverlayChat_ztgo0_1 ._Chat_ztgo0_17._AlignRight_ztgo0_58 {
+  justify-content: flex-end;
+  text-align: right;
+}
+._OverlayChat_ztgo0_1 ._Chat_ztgo0_17._Background_ztgo0_62 ._MessageContainer_ztgo0_23 {
   padding: 4px 8px;
 } `);
 
@@ -12875,7 +12879,7 @@ img {
               /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: styles$8.Content, children: /* @__PURE__ */ jsxRuntimeExports.jsx(Setting, {}) }),
               /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: styles$8.Version, children: [
                 "빌드 버전: ",
-                "20261103174054"
+                "20261116173514"
               ] })
             ]
           }
@@ -12935,7 +12939,7 @@ img {
       Right,
       Visible
     };
-    const ChatVisibilityToggle = ({ fontSize, visible, onToggle, side, children }) => {
+    const ChatVisibilityToggle = ({ fontSize, visible, onToggle, side, corner, onCycle, children }) => {
       const areaRef = reactExports.useRef(null);
       const buttonRef = reactExports.useRef(null);
       const hideTimer = reactExports.useRef(null);
@@ -13040,6 +13044,61 @@ img {
                     children: [
                       /* @__PURE__ */ jsxRuntimeExports.jsx("path", { d: "M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z" }),
                       visible ? /* @__PURE__ */ jsxRuntimeExports.jsx("circle", { cx: "12", cy: "12", r: "3" }) : /* @__PURE__ */ jsxRuntimeExports.jsx("path", { d: "m3 3 18 18" })
+                    ]
+                  }
+                )
+              }
+            ),
+            onCycle && /* @__PURE__ */ jsxRuntimeExports.jsx(
+              "button",
+              {
+                type: "button",
+                "data-chat-position-cycle": true,
+                className: classes(
+                  styles$1.Toggle,
+                  isControlVisible ? styles$1.Visible : false,
+                  side === "left" ? styles$1.Left : styles$1.Right
+                ),
+                style: {
+                  width: buttonSize,
+                  height: buttonSize,
+                  top: -(buttonSize + 2),
+                  [side]: buttonSize + 4,
+                  pointerEvents: isControlVisible ? "auto" : "none"
+                },
+                "aria-label": "채팅 위치 변경",
+                title: "채팅 위치 변경",
+                onMouseEnter: showControl,
+                onMouseLeave: hideControlLater,
+                onMouseDown: (event) => event.stopPropagation(),
+                onClick: (event) => {
+                  event.preventDefault();
+                  event.stopPropagation();
+                  showControl();
+                  onCycle();
+                },
+                children: /* @__PURE__ */ jsxRuntimeExports.jsxs(
+                  "svg",
+                  {
+                    xmlns: "http://www.w3.org/2000/svg",
+                    viewBox: "0 0 24 24",
+                    fill: "none",
+                    stroke: "currentColor",
+                    strokeWidth: "2",
+                    strokeLinejoin: "round",
+                    style: { width: iconSize, height: iconSize },
+                    children: [
+                      /* @__PURE__ */ jsxRuntimeExports.jsx("rect", { x: "3", y: "3", width: "18", height: "18", rx: "2" }),
+                      /* @__PURE__ */ jsxRuntimeExports.jsx(
+                        "rect",
+                        {
+                          x: corner === 1 || corner === 2 ? 13 : 5,
+                          y: (corner ?? 0) >= 2 ? 13 : 5,
+                          width: "6",
+                          height: "6",
+                          fill: "currentColor"
+                        }
+                      )
                     ]
                   }
                 )
@@ -13202,14 +13261,15 @@ img {
         portalTarget
       );
     });
-    const OverlayChat$1 = "_OverlayChat_18pdb_1";
-    const View = "_View_18pdb_14";
-    const Chat$1 = "_Chat_18pdb_17";
-    const Sorted = "_Sorted_18pdb_23";
-    const MessageContainer = "_MessageContainer_18pdb_23";
-    const Username = "_Username_18pdb_27";
-    const Message = "_Message_18pdb_23";
-    const Background = "_Background_18pdb_58";
+    const OverlayChat$1 = "_OverlayChat_ztgo0_1";
+    const View = "_View_ztgo0_14";
+    const Chat$1 = "_Chat_ztgo0_17";
+    const Sorted = "_Sorted_ztgo0_23";
+    const MessageContainer = "_MessageContainer_ztgo0_23";
+    const Username = "_Username_ztgo0_27";
+    const Message = "_Message_ztgo0_23";
+    const AlignRight = "_AlignRight_ztgo0_58";
+    const Background = "_Background_ztgo0_62";
     const styles = {
       OverlayChat: OverlayChat$1,
       View,
@@ -13218,6 +13278,7 @@ img {
       MessageContainer,
       Username,
       Message,
+      AlignRight,
       Background
     };
     const OverlayChat = observer(({ isFullscreen, isPageVisible }) => {
@@ -13230,6 +13291,7 @@ img {
       const [isDragging, setIsDragging] = reactExports.useState(false);
       const [offset, setOffset] = reactExports.useState({ x: 0, y: 0 });
       const [initialPosition, setInitialPosition] = reactExports.useState({ x: 0, y: 0 });
+      const [corner, setCorner] = reactExports.useState(null);
       const [position, setPosition] = reactExports.useState({ left: 0, top: 0 });
       const overlayViewCount = mainStore.setting.get("overlay_view_count");
       const overlayViewOpacity = mainStore.setting.get("overlay_chat_opacity");
@@ -13263,14 +13325,21 @@ img {
       }, []);
       const handleMouseDown = (e) => {
         if (!chatRef.current) return;
+        let start = position;
+        if (corner !== null) {
+          const rect = chatRef.current.getBoundingClientRect();
+          start = { left: rect.left, top: rect.top };
+          setPosition(start);
+          setCorner(null);
+        }
         setIsDragging(true);
         setInitialPosition({
           x: e.clientX,
           y: e.clientY
         });
         setOffset({
-          x: position.left,
-          y: position.top
+          x: start.left,
+          y: start.top
         });
       };
       const handleMouseMove = (e) => {
@@ -13361,7 +13430,8 @@ img {
             className: classes(
               styles.Chat,
               overlayChatBackground ? styles.Background : false,
-              overlaySortChatMessages ? styles.Sorted : false
+              overlaySortChatMessages ? styles.Sorted : false,
+              toggleSide === "right" ? styles.AlignRight : false
             ),
             style: {
               width: `${overlayViewWidth}px`
@@ -13386,11 +13456,22 @@ img {
       const chatBackgroundStyle = `linear-gradient(0deg, rgba(0, 0, 0, ${overlayBackgroundOpacity}%) ${overlayBackgroundArea}%, rgba(0, 0, 0, 0) 100%)`;
       const area = playerArea == null ? void 0 : playerArea.getBoundingClientRect();
       const overlayRect = (_a2 = chatRef.current) == null ? void 0 : _a2.getBoundingClientRect();
-      const toggleSide = getOverlayChatSide(
+      const toggleSide = corner !== null ? corner === 1 || corner === 2 ? "right" : "left" : getOverlayChatSide(
         (overlayRect == null ? void 0 : overlayRect.left) ?? position.left,
         (overlayRect == null ? void 0 : overlayRect.width) ?? Number(overlayViewWidth),
         window.innerWidth
       );
+      const anchorStyle = corner === null ? {
+        left: `${position.left - ((area == null ? void 0 : area.left) ?? 0)}px`,
+        top: `${position.top - ((area == null ? void 0 : area.top) ?? 0)}px`,
+        right: "auto",
+        bottom: "auto"
+      } : {
+        left: corner === 0 || corner === 3 ? 0 : "auto",
+        right: corner === 1 || corner === 2 ? 0 : "auto",
+        top: corner <= 1 ? 0 : "auto",
+        bottom: corner >= 2 ? 0 : "auto"
+      };
       return ReactDOM.createPortal(
         /* @__PURE__ */ jsxRuntimeExports.jsx(
           "div",
@@ -13401,8 +13482,7 @@ img {
             onMouseDown: handleMouseDown,
             style: {
               position: playerArea ? "absolute" : "fixed",
-              left: `${position.left - ((area == null ? void 0 : area.left) ?? 0)}px`,
-              top: `${position.top - ((area == null ? void 0 : area.top) ?? 0)}px`,
+              ...anchorStyle,
               visibility: isPageVisible ? "visible" : "hidden",
               background: overlayBackground && isChatVisible ? chatBackgroundStyle : "",
               zIndex: playerArea ? 1 : 13e3,
@@ -13413,6 +13493,8 @@ img {
               {
                 fontSize: Number(overlayFontSize),
                 side: toggleSide,
+                corner: corner ?? -1,
+                onCycle: () => setCorner((current) => ((current ?? -1) + 1) % 4),
                 visible: isChatVisible,
                 onToggle: () => setVisibility((current) => ({
                   ...current,

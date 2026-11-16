@@ -21,6 +21,8 @@ const OverlayChat = observer(({ isFullscreen, isPageVisible }: Props) => {
     const [isDragging, setIsDragging] = useState(false);
     const [offset, setOffset] = useState({ x: 0, y: 0 });
     const [initialPosition, setInitialPosition] = useState({ x: 0, y: 0 });
+    // 0: 좌상단, 1: 우상단, 2: 우하단, 3: 좌하단, null: 직접 이동
+    const [corner, setCorner] = useState<number | null>(null);
     const [position, setPosition] = useState({ left: 0, top: 0 });
 
     const overlayViewCount = mainStore.setting.get('overlay_view_count');
@@ -59,14 +61,21 @@ const OverlayChat = observer(({ isFullscreen, isPageVisible }: Props) => {
 
     const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
         if (!chatRef.current) return;
+        let start = position;
+        if (corner !== null) {
+            const rect = chatRef.current.getBoundingClientRect();
+            start = { left: rect.left, top: rect.top };
+            setPosition(start);
+            setCorner(null);
+        }
         setIsDragging(true);
         setInitialPosition({
             x: e.clientX,
             y: e.clientY,
         });
         setOffset({
-            x: position.left,
-            y: position.top,
+            x: start.left,
+            y: start.top,
         });
     };
 
@@ -186,6 +195,7 @@ const OverlayChat = observer(({ isFullscreen, isPageVisible }: Props) => {
                     styles.Chat,
                     overlayChatBackground ? styles.Background : false,
                     overlaySortChatMessages ? styles.Sorted : false,
+                    toggleSide === 'right' ? styles.AlignRight : false,
                 )}
                 style={{
                     width: `${overlayViewWidth}px`,
@@ -205,11 +215,30 @@ const OverlayChat = observer(({ isFullscreen, isPageVisible }: Props) => {
     const chatBackgroundStyle = `linear-gradient(0deg, rgba(0, 0, 0, ${overlayBackgroundOpacity}%) ${overlayBackgroundArea}%, rgba(0, 0, 0, 0) 100%)`;
     const area = playerArea?.getBoundingClientRect();
     const overlayRect = chatRef.current?.getBoundingClientRect();
-    const toggleSide = getOverlayChatSide(
-        overlayRect?.left ?? position.left,
-        overlayRect?.width ?? Number(overlayViewWidth),
-        window.innerWidth,
-    );
+    const toggleSide =
+        corner !== null
+            ? corner === 1 || corner === 2
+                ? 'right'
+                : 'left'
+            : getOverlayChatSide(
+                  overlayRect?.left ?? position.left,
+                  overlayRect?.width ?? Number(overlayViewWidth),
+                  window.innerWidth,
+              );
+    const anchorStyle =
+        corner === null
+            ? {
+                  left: `${position.left - (area?.left ?? 0)}px`,
+                  top: `${position.top - (area?.top ?? 0)}px`,
+                  right: 'auto',
+                  bottom: 'auto',
+              }
+            : {
+                  left: corner === 0 || corner === 3 ? 0 : 'auto',
+                  right: corner === 1 || corner === 2 ? 0 : 'auto',
+                  top: corner <= 1 ? 0 : 'auto',
+                  bottom: corner >= 2 ? 0 : 'auto',
+              };
 
     return ReactDOM.createPortal(
         <div
@@ -219,8 +248,7 @@ const OverlayChat = observer(({ isFullscreen, isPageVisible }: Props) => {
             onMouseDown={handleMouseDown}
             style={{
                 position: playerArea ? 'absolute' : 'fixed',
-                left: `${position.left - (area?.left ?? 0)}px`,
-                top: `${position.top - (area?.top ?? 0)}px`,
+                ...anchorStyle,
                 visibility: isPageVisible ? 'visible' : 'hidden',
                 background: overlayBackground && isChatVisible ? chatBackgroundStyle : '',
                 zIndex: playerArea ? 1 : 13000,
@@ -229,6 +257,8 @@ const OverlayChat = observer(({ isFullscreen, isPageVisible }: Props) => {
             <ChatVisibilityToggle
                 fontSize={Number(overlayFontSize)}
                 side={toggleSide}
+                corner={corner ?? -1}
+                onCycle={() => setCorner((current) => ((current ?? -1) + 1) % 4)}
                 visible={isChatVisible}
                 onToggle={() =>
                     setVisibility((current) => ({

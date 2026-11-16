@@ -8,10 +8,12 @@ type Props = {
     visible: boolean;
     onToggle: () => void;
     side: 'left' | 'right';
+    corner?: number;
+    onCycle?: () => void;
     children: ReactNode;
 };
 
-const ChatVisibilityToggle = ({ fontSize, visible, onToggle, side, children }: Props) => {
+const ChatVisibilityToggle = ({ fontSize, visible, onToggle, side, corner, onCycle, children }: Props) => {
     const areaRef = useRef<HTMLDivElement | null>(null);
     const buttonRef = useRef<HTMLButtonElement | null>(null);
     const hideTimer = useRef<number | null>(null);
@@ -117,6 +119,52 @@ const ChatVisibilityToggle = ({ fontSize, visible, onToggle, side, children }: P
                     {visible ? <circle cx="12" cy="12" r="3" /> : <path d="m3 3 18 18" />}
                 </svg>
             </button>
+            {onCycle && (
+                <button
+                    type="button"
+                    data-chat-position-cycle
+                    className={classes(
+                        styles.Toggle,
+                        isControlVisible ? styles.Visible : false,
+                        side === 'left' ? styles.Left : styles.Right,
+                    )}
+                    style={{
+                        width: buttonSize,
+                        height: buttonSize,
+                        top: -(buttonSize + 2),
+                        [side]: buttonSize + 4,
+                        pointerEvents: isControlVisible ? 'auto' : 'none',
+                    }}
+                    aria-label="채팅 위치 변경"
+                    title="채팅 위치 변경"
+                    onMouseEnter={showControl}
+                    onMouseLeave={hideControlLater}
+                    onMouseDown={(event) => event.stopPropagation()}
+                    onClick={(event) => {
+                        event.preventDefault();
+                        event.stopPropagation();
+                        showControl();
+                        onCycle();
+                    }}>
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinejoin="round"
+                        style={{ width: iconSize, height: iconSize }}>
+                        <rect x="3" y="3" width="18" height="18" rx="2" />
+                        <rect
+                            x={corner === 1 || corner === 2 ? 13 : 5}
+                            y={(corner ?? 0) >= 2 ? 13 : 5}
+                            width="6"
+                            height="6"
+                            fill="currentColor"
+                        />
+                    </svg>
+                </button>
+            )}
         </div>
     );
 };
