@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         CHZZK (치지직) - 채팅 스타일러
 // @namespace    https://github.com/bcong
-// @version      20261116173514
+// @version      20261116191326
 // @author       비콩
 // @description  새로운 채팅 환경
 // @license      MIT
@@ -377,7 +377,7 @@ img {
   color: #fff;
   font-weight: 600;
 }
-._FrameChat_mz2ar_1 {
+._FrameChat_yy34i_1 {
   z-index: 1;
   display: flex;
   flex-direction: column;
@@ -385,62 +385,67 @@ img {
   gap: 4px;
   font-family: 'Pretendard';
 }
-._FrameChat_mz2ar_1._LeftTop_mz2ar_9 {
+._FrameChat_yy34i_1._LeftTop_yy34i_9 {
   top: 0;
 }
-._FrameChat_mz2ar_1._LeftBottom_mz2ar_12 {
+._FrameChat_yy34i_1._LeftBottom_yy34i_12 {
   bottom: 0;
 }
-._FrameChat_mz2ar_1._RightTop_mz2ar_15 {
+._FrameChat_yy34i_1._RightTop_yy34i_15 {
   right: 0;
   top: 0;
 }
-._FrameChat_mz2ar_1._RightBottom_mz2ar_19 {
+._FrameChat_yy34i_1._RightBottom_yy34i_19 {
   right: 0;
   bottom: 0;
 }
-._FrameChat_mz2ar_1 ._Chat_mz2ar_23 {
+._FrameChat_yy34i_1._RightTop_yy34i_15,
+._FrameChat_yy34i_1._RightBottom_yy34i_19 {
+  align-items: flex-end;
+  text-align: right;
+}
+._FrameChat_yy34i_1 ._Chat_yy34i_28 {
   display: flex;
   position: relative;
   z-index: 1;
   text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
 }
-._FrameChat_mz2ar_1 ._Chat_mz2ar_23._Sorted_mz2ar_29 ._MessageContainer_mz2ar_29 {
+._FrameChat_yy34i_1 ._Chat_yy34i_28._Sorted_yy34i_34 ._MessageContainer_yy34i_34 {
   display: flex;
   flex-direction: row;
 }
-._FrameChat_mz2ar_1 ._Chat_mz2ar_23._Sorted_mz2ar_29 ._MessageContainer_mz2ar_29 ._Username_mz2ar_33 {
+._FrameChat_yy34i_1 ._Chat_yy34i_28._Sorted_yy34i_34 ._MessageContainer_yy34i_34 ._Username_yy34i_38 {
   width: 126px;
 }
-._FrameChat_mz2ar_1 ._Chat_mz2ar_23._Sorted_mz2ar_29 ._MessageContainer_mz2ar_29 ._Message_mz2ar_29 {
+._FrameChat_yy34i_1 ._Chat_yy34i_28._Sorted_yy34i_34 ._MessageContainer_yy34i_34 ._Message_yy34i_34 {
   flex: 1;
 }
-._FrameChat_mz2ar_1 ._Chat_mz2ar_23 ._MessageContainer_mz2ar_29 {
+._FrameChat_yy34i_1 ._Chat_yy34i_28 ._MessageContainer_yy34i_34 {
   padding: 2px 8px;
   border-radius: 8px;
 }
-._FrameChat_mz2ar_1 ._Chat_mz2ar_23 ._MessageContainer_mz2ar_29 ._Username_mz2ar_33 {
+._FrameChat_yy34i_1 ._Chat_yy34i_28 ._MessageContainer_yy34i_34 ._Username_yy34i_38 {
   display: inline-block;
   word-break: break-all;
   white-space: nowrap;
   margin-right: 8px;
 }
-._FrameChat_mz2ar_1 ._Chat_mz2ar_23 ._MessageContainer_mz2ar_29 ._Username_mz2ar_33 p {
+._FrameChat_yy34i_1 ._Chat_yy34i_28 ._MessageContainer_yy34i_34 ._Username_yy34i_38 p {
   display: inline;
   vertical-align: top;
   font-weight: 700;
 }
-._FrameChat_mz2ar_1 ._Chat_mz2ar_23 ._MessageContainer_mz2ar_29 ._Message_mz2ar_29 {
+._FrameChat_yy34i_1 ._Chat_yy34i_28 ._MessageContainer_yy34i_34 ._Message_yy34i_34 {
   display: inline;
   word-break: break-all;
 }
-._FrameChat_mz2ar_1 ._Chat_mz2ar_23 ._MessageContainer_mz2ar_29 ._Message_mz2ar_29 p {
+._FrameChat_yy34i_1 ._Chat_yy34i_28 ._MessageContainer_yy34i_34 ._Message_yy34i_34 p {
   display: inline;
   vertical-align: top;
   font-weight: 500;
   color: #f6f9ff;
 }
-._FrameChat_mz2ar_1 ._Chat_mz2ar_23._Background_mz2ar_64 ._MessageContainer_mz2ar_29 {
+._FrameChat_yy34i_1 ._Chat_yy34i_28._Background_yy34i_69 ._MessageContainer_yy34i_34 {
   padding: 4px 8px;
 }
 ._ChatArea_19el3_1 {
@@ -12879,7 +12884,7 @@ img {
               /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: styles$8.Content, children: /* @__PURE__ */ jsxRuntimeExports.jsx(Setting, {}) }),
               /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: styles$8.Version, children: [
                 "빌드 버전: ",
-                "20261116173514"
+                "20261116191326"
               ] })
             ]
           }
@@ -12887,17 +12892,17 @@ img {
         document.body
       );
     };
-    const FrameChat$1 = "_FrameChat_mz2ar_1";
-    const LeftTop = "_LeftTop_mz2ar_9";
-    const LeftBottom = "_LeftBottom_mz2ar_12";
-    const RightTop = "_RightTop_mz2ar_15";
-    const RightBottom = "_RightBottom_mz2ar_19";
-    const Chat$2 = "_Chat_mz2ar_23";
-    const Sorted$1 = "_Sorted_mz2ar_29";
-    const MessageContainer$1 = "_MessageContainer_mz2ar_29";
-    const Username$1 = "_Username_mz2ar_33";
-    const Message$1 = "_Message_mz2ar_29";
-    const Background$1 = "_Background_mz2ar_64";
+    const FrameChat$1 = "_FrameChat_yy34i_1";
+    const LeftTop = "_LeftTop_yy34i_9";
+    const LeftBottom = "_LeftBottom_yy34i_12";
+    const RightTop = "_RightTop_yy34i_15";
+    const RightBottom = "_RightBottom_yy34i_19";
+    const Chat$2 = "_Chat_yy34i_28";
+    const Sorted$1 = "_Sorted_yy34i_34";
+    const MessageContainer$1 = "_MessageContainer_yy34i_34";
+    const Username$1 = "_Username_yy34i_38";
+    const Message$1 = "_Message_yy34i_34";
+    const Background$1 = "_Background_yy34i_69";
     const styles$2 = {
       FrameChat: FrameChat$1,
       LeftTop,
@@ -13108,6 +13113,7 @@ img {
         }
       );
     };
+    const FRAME_CORNER_ORDER = [0, 2, 3, 1];
     const FrameChat = observer(({ isFullscreen, isPageVisible }) => {
       const mainStore = useMainStore();
       const [playerSizeDiv, setPlayerSizeDiv] = reactExports.useState(null);
@@ -13248,6 +13254,12 @@ img {
               {
                 fontSize: Number(frameFontSize),
                 side: frameChatPosition === 2 || frameChatPosition === 3 ? "right" : "left",
+                corner: FRAME_CORNER_ORDER.indexOf(Number(frameChatPosition)),
+                onCycle: () => mainStore.setSetting(
+                  "frame_chat_position",
+                  FRAME_CORNER_ORDER[(FRAME_CORNER_ORDER.indexOf(Number(frameChatPosition)) + 1) % 4],
+                  true
+                ),
                 visible: isChatVisible,
                 onToggle: () => setVisibility((current) => ({
                   ...current,

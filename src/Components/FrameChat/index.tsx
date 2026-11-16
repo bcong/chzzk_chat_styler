@@ -12,6 +12,9 @@ type Props = {
     isPageVisible: boolean;
 };
 
+// 좌상단 → 우상단 → 우하단 → 좌하단 (frame_chat_position 값)
+const FRAME_CORNER_ORDER = [0, 2, 3, 1];
+
 const FrameChat = observer(({ isFullscreen, isPageVisible }: Props) => {
     const mainStore = useMainStore();
     const [playerSizeDiv, setPlayerSizeDiv] = useState<Element | null>(null);
@@ -161,6 +164,14 @@ const FrameChat = observer(({ isFullscreen, isPageVisible }: Props) => {
             <ChatVisibilityToggle
                 fontSize={Number(frameFontSize)}
                 side={frameChatPosition === 2 || frameChatPosition === 3 ? 'right' : 'left'}
+                corner={FRAME_CORNER_ORDER.indexOf(Number(frameChatPosition))}
+                onCycle={() =>
+                    mainStore.setSetting(
+                        'frame_chat_position',
+                        FRAME_CORNER_ORDER[(FRAME_CORNER_ORDER.indexOf(Number(frameChatPosition)) + 1) % 4],
+                        true,
+                    )
+                }
                 visible={isChatVisible}
                 onToggle={() =>
                     setVisibility((current) => ({
