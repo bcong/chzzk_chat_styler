@@ -164,6 +164,7 @@ const FrameChat = observer(({ isFullscreen, isPageVisible }: Props) => {
             <ChatVisibilityToggle
                 fontSize={Number(frameFontSize)}
                 side={frameChatPosition === 2 || frameChatPosition === 3 ? 'right' : 'left'}
+                below={frameChatPosition === 0 || frameChatPosition === 2}
                 corner={FRAME_CORNER_ORDER.indexOf(Number(frameChatPosition))}
                 onCycle={() =>
                     mainStore.setSetting(

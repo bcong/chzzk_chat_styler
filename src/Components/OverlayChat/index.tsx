@@ -258,6 +258,7 @@ const OverlayChat = observer(({ isFullscreen, isPageVisible }: Props) => {
                 fontSize={Number(overlayFontSize)}
                 side={toggleSide}
                 corner={corner ?? -1}
+                below={corner !== null ? corner <= 1 : (overlayRect?.top ?? position.top) < 40}
                 onCycle={() => setCorner((current) => ((current ?? -1) + 1) % 4)}
                 visible={isChatVisible}
                 onToggle={() =>

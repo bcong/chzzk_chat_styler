@@ -9,11 +9,12 @@ type Props = {
     onToggle: () => void;
     side: 'left' | 'right';
     corner?: number;
+    below?: boolean;
     onCycle?: () => void;
     children: ReactNode;
 };
 
-const ChatVisibilityToggle = ({ fontSize, visible, onToggle, side, corner, onCycle, children }: Props) => {
+const ChatVisibilityToggle = ({ fontSize, visible, onToggle, side, corner, below, onCycle, children }: Props) => {
     const areaRef = useRef<HTMLDivElement | null>(null);
     const buttonRef = useRef<HTMLButtonElement | null>(null);
     const hideTimer = useRef<number | null>(null);
@@ -89,7 +90,7 @@ const ChatVisibilityToggle = ({ fontSize, visible, onToggle, side, corner, onCyc
                 style={{
                     width: buttonSize,
                     height: buttonSize,
-                    top: -(buttonSize + 2),
+                    ...(below ? { bottom: -(buttonSize + 2) } : { top: -(buttonSize + 2) }),
                     pointerEvents: isControlVisible ? 'auto' : 'none',
                 }}
                 aria-label={visible ? '채팅 숨기기' : '채팅 표시'}
@@ -131,7 +132,7 @@ const ChatVisibilityToggle = ({ fontSize, visible, onToggle, side, corner, onCyc
                     style={{
                         width: buttonSize,
                         height: buttonSize,
-                        top: -(buttonSize + 2),
+                        ...(below ? { bottom: -(buttonSize + 2) } : { top: -(buttonSize + 2) }),
                         [side]: buttonSize + 4,
                         pointerEvents: isControlVisible ? 'auto' : 'none',
                     }}

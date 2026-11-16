@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         CHZZK (치지직) - 채팅 스타일러
 // @namespace    https://github.com/bcong
-// @version      20261116191326
+// @version      20261116192554
 // @author       비콩
 // @description  새로운 채팅 환경
 // @license      MIT
@@ -12884,7 +12884,7 @@ img {
               /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: styles$8.Content, children: /* @__PURE__ */ jsxRuntimeExports.jsx(Setting, {}) }),
               /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: styles$8.Version, children: [
                 "빌드 버전: ",
-                "20261116191326"
+                "20261116192554"
               ] })
             ]
           }
@@ -12944,7 +12944,7 @@ img {
       Right,
       Visible
     };
-    const ChatVisibilityToggle = ({ fontSize, visible, onToggle, side, corner, onCycle, children }) => {
+    const ChatVisibilityToggle = ({ fontSize, visible, onToggle, side, corner, below, onCycle, children }) => {
       const areaRef = reactExports.useRef(null);
       const buttonRef = reactExports.useRef(null);
       const hideTimer = reactExports.useRef(null);
@@ -13018,7 +13018,7 @@ img {
                 style: {
                   width: buttonSize,
                   height: buttonSize,
-                  top: -(buttonSize + 2),
+                  ...below ? { bottom: -(buttonSize + 2) } : { top: -(buttonSize + 2) },
                   pointerEvents: isControlVisible ? "auto" : "none"
                 },
                 "aria-label": visible ? "채팅 숨기기" : "채팅 표시",
@@ -13067,7 +13067,7 @@ img {
                 style: {
                   width: buttonSize,
                   height: buttonSize,
-                  top: -(buttonSize + 2),
+                  ...below ? { bottom: -(buttonSize + 2) } : { top: -(buttonSize + 2) },
                   [side]: buttonSize + 4,
                   pointerEvents: isControlVisible ? "auto" : "none"
                 },
@@ -13254,6 +13254,7 @@ img {
               {
                 fontSize: Number(frameFontSize),
                 side: frameChatPosition === 2 || frameChatPosition === 3 ? "right" : "left",
+                below: frameChatPosition === 0 || frameChatPosition === 2,
                 corner: FRAME_CORNER_ORDER.indexOf(Number(frameChatPosition)),
                 onCycle: () => mainStore.setSetting(
                   "frame_chat_position",
@@ -13506,6 +13507,7 @@ img {
                 fontSize: Number(overlayFontSize),
                 side: toggleSide,
                 corner: corner ?? -1,
+                below: corner !== null ? corner <= 1 : ((overlayRect == null ? void 0 : overlayRect.top) ?? position.top) < 40,
                 onCycle: () => setCorner((current) => ((current ?? -1) + 1) % 4),
                 visible: isChatVisible,
                 onToggle: () => setVisibility((current) => ({
