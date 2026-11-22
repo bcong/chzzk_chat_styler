@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         CHZZK (치지직) - 채팅 스타일러
 // @namespace    https://github.com/bcong
-// @version      20261116192554
+// @version      20261123000113
 // @author       비콩
 // @description  새로운 채팅 환경
 // @license      MIT
@@ -11935,9 +11935,14 @@ img {
           save && GM_setValue(key, value);
         });
         __publicField(this, "addChat", (chat) => {
-          this.chats.push(chat);
-          if (this.chats.length >= this.maxChats) this.chats.shift();
-          this._chatId++;
+          this.addChats([chat]);
+        });
+        __publicField(this, "addChats", (chats) => {
+          if (!chats.length) return;
+          this.chats.push(...chats.slice(-this.maxChats));
+          const overflow = this.chats.length - (this.maxChats - 1);
+          if (overflow > 0) this.chats.splice(0, overflow);
+          this._chatId += chats.length;
         });
         __publicField(this, "lastChat", () => {
           return this.chats[this.chats.length - 1];
@@ -11982,6 +11987,9 @@ img {
     __decorateClass([
       action
     ], MainStore.prototype, "addChat", 2);
+    __decorateClass([
+      action
+    ], MainStore.prototype, "addChats", 2);
     __decorateClass([
       action
     ], MainStore.prototype, "lastChat", 2);
@@ -12884,7 +12892,7 @@ img {
               /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: styles$8.Content, children: /* @__PURE__ */ jsxRuntimeExports.jsx(Setting, {}) }),
               /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: styles$8.Version, children: [
                 "빌드 버전: ",
-                "20261116192554"
+                "20261123000113"
               ] })
             ]
           }
@@ -13295,7 +13303,6 @@ img {
       Background
     };
     const OverlayChat = observer(({ isFullscreen, isPageVisible }) => {
-      var _a2;
       const mainStore = useMainStore();
       const chatRef = reactExports.useRef(null);
       const [playerArea, setPlayerArea] = reactExports.useState(() => findChatPlayerArea());
@@ -13319,11 +13326,6 @@ img {
       const showNicknames = mainStore.setting.get("show_nicknames");
       const mode = isFullscreen ? "fullscreen" : "normal";
       const isChatVisible = visibility[mode];
-      reactExports.useEffect(() => {
-        const find = () => setPlayerArea(findChatPlayerArea());
-        const timer = setInterval(find, 250);
-        return () => clearInterval(timer);
-      }, []);
       const setChatPosition = (left, top) => {
         if (!chatRef.current) return;
         const area2 = playerArea == null ? void 0 : playerArea.getBoundingClientRect();
@@ -13468,12 +13470,7 @@ img {
       });
       const chatBackgroundStyle = `linear-gradient(0deg, rgba(0, 0, 0, ${overlayBackgroundOpacity}%) ${overlayBackgroundArea}%, rgba(0, 0, 0, 0) 100%)`;
       const area = playerArea == null ? void 0 : playerArea.getBoundingClientRect();
-      const overlayRect = (_a2 = chatRef.current) == null ? void 0 : _a2.getBoundingClientRect();
-      const toggleSide = corner !== null ? corner === 1 || corner === 2 ? "right" : "left" : getOverlayChatSide(
-        (overlayRect == null ? void 0 : overlayRect.left) ?? position.left,
-        (overlayRect == null ? void 0 : overlayRect.width) ?? Number(overlayViewWidth),
-        window.innerWidth
-      );
+      const toggleSide = corner !== null ? corner === 1 || corner === 2 ? "right" : "left" : getOverlayChatSide(position.left, Number(overlayViewWidth), window.innerWidth);
       const anchorStyle = corner === null ? {
         left: `${position.left - ((area == null ? void 0 : area.left) ?? 0)}px`,
         top: `${position.top - ((area == null ? void 0 : area.top) ?? 0)}px`,
@@ -13507,7 +13504,7 @@ img {
                 fontSize: Number(overlayFontSize),
                 side: toggleSide,
                 corner: corner ?? -1,
-                below: corner !== null ? corner <= 1 : ((overlayRect == null ? void 0 : overlayRect.top) ?? position.top) < 40,
+                below: corner !== null ? corner <= 1 : position.top < 40,
                 onCycle: () => setCorner((current) => ((current ?? -1) + 1) % 4),
                 visible: isChatVisible,
                 onToggle: () => setVisibility((current) => ({
@@ -13632,12 +13629,12 @@ img {
             if (token && typeof url === "string" && url.startsWith("https://")) emojis.set(token, url);
           }
         }
-        const emojiPattern = [...emojis.keys()].sort((a, b) => b.length - a.length).map((token) => token.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
-        const parts = emojiPattern ? message.split(new RegExp(`(${emojiPattern})`, "g")) : [message];
+        const parts = emojis.size ? message.split(/(\{:[^:{}]+:\})/) : [message];
         const contentArray = [];
         for (const part of parts) {
           if (!part.trim()) continue;
-          const image = emojis.get(part);
+          const isToken = part.startsWith("{:") && part.endsWith(":}");
+          const image = isToken ? emojis.get(part.slice(2, -2)) ?? emojis.get(part) : void 0;
           contentArray.push(image ? { type: "image", content: image } : { type: "text", content: part.trim() });
         }
         return contentArray.length ? [{ username, contentArray }] : [];
@@ -13880,6 +13877,7 @@ img {
         true
       );
     };
+    const CHAT_FLUSH_MS = 100;
     const COLORS = ["#f28ca5", "#9dd9a5", "#fff08c", "#a1b1eb", "#fac098", "#c88ed9", "#a2f7f7", "#f798f2", "#ddfa85"];
     installChatSocketHook();
     installChatPipHook();
@@ -13888,6 +13886,9 @@ img {
       const [isSetting, IsSetting] = reactExports.useState(false);
       const [isInit, IsInit] = reactExports.useState(false);
       const colorIdxRef = reactExports.useRef(0);
+      const nextIdRef = reactExports.useRef(1);
+      const pendingRef = reactExports.useRef([]);
+      const flushTimerRef = reactExports.useRef(null);
       const toggleSetting = () => {
         IsSetting((prevIsSetting) => !prevIsSetting);
       };
@@ -13922,9 +13923,20 @@ img {
         }
         chats.forEach(({ username, contentArray }) => {
           const idx = colorIdxRef.current;
-          mainStore.addChat({ id: mainStore.chatId + 1, username, contentArray, color: COLORS[idx] });
+          pendingRef.current.push({ id: nextIdRef.current++, username, contentArray, color: COLORS[idx] });
           colorIdxRef.current = idx >= COLORS.length - 1 ? 0 : idx + 1;
         });
+        if (pendingRef.current.length > mainStore.maxChats) {
+          pendingRef.current = pendingRef.current.slice(-mainStore.maxChats);
+        }
+        if (flushTimerRef.current === null) {
+          flushTimerRef.current = window.setTimeout(() => {
+            flushTimerRef.current = null;
+            const pending = pendingRef.current;
+            pendingRef.current = [];
+            mainStore.addChats(pending);
+          }, CHAT_FLUSH_MS);
+        }
       };
       reactExports.useEffect(() => {
         initSetting();
@@ -13933,6 +13945,7 @@ img {
         const fallbackTimer = setInterval(addZIndexToElements, 3e3);
         return () => {
           clearInterval(fallbackTimer);
+          if (flushTimerRef.current !== null) clearTimeout(flushTimerRef.current);
           chatSocketMessages.removeEventListener("chat", handleChatSocketMessage);
         };
       }, []);

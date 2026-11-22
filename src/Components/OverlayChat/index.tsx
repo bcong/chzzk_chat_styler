@@ -39,12 +39,6 @@ const OverlayChat = observer(({ isFullscreen, isPageVisible }: Props) => {
     const mode = isFullscreen ? 'fullscreen' : 'normal';
     const isChatVisible = visibility[mode];
 
-    useEffect(() => {
-        const find = () => setPlayerArea(findChatPlayerArea());
-        const timer = setInterval(find, 250);
-        return () => clearInterval(timer);
-    }, []);
-
     const setChatPosition = (left: number, top: number) => {
         if (!chatRef.current) return;
         const area = playerArea?.getBoundingClientRect();
@@ -214,17 +208,13 @@ const OverlayChat = observer(({ isFullscreen, isPageVisible }: Props) => {
 
     const chatBackgroundStyle = `linear-gradient(0deg, rgba(0, 0, 0, ${overlayBackgroundOpacity}%) ${overlayBackgroundArea}%, rgba(0, 0, 0, 0) 100%)`;
     const area = playerArea?.getBoundingClientRect();
-    const overlayRect = chatRef.current?.getBoundingClientRect();
+    // 렌더마다 오버레이 레이아웃을 읽지 않도록 저장된 위치로 방향을 계산한다.
     const toggleSide =
         corner !== null
             ? corner === 1 || corner === 2
                 ? 'right'
                 : 'left'
-            : getOverlayChatSide(
-                  overlayRect?.left ?? position.left,
-                  overlayRect?.width ?? Number(overlayViewWidth),
-                  window.innerWidth,
-              );
+            : getOverlayChatSide(position.left, Number(overlayViewWidth), window.innerWidth);
     const anchorStyle =
         corner === null
             ? {
@@ -258,7 +248,7 @@ const OverlayChat = observer(({ isFullscreen, isPageVisible }: Props) => {
                 fontSize={Number(overlayFontSize)}
                 side={toggleSide}
                 corner={corner ?? -1}
-                below={corner !== null ? corner <= 1 : (overlayRect?.top ?? position.top) < 40}
+                below={corner !== null ? corner <= 1 : position.top < 40}
                 onCycle={() => setCorner((current) => ((current ?? -1) + 1) % 4)}
                 visible={isChatVisible}
                 onToggle={() =>

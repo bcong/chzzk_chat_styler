@@ -149,11 +149,19 @@ export default class MainStore {
 
     @action
     addChat = (chat: I_CHAT) => {
-        this.chats.push(chat);
+        this.addChats([chat]);
+    };
 
-        if (this.chats.length >= this.maxChats) this.chats.shift();
+    // 여러 채팅을 한 번의 갱신으로 반영해 채팅 폭주 시 렌더 횟수를 줄인다.
+    @action
+    addChats = (chats: I_CHAT[]) => {
+        if (!chats.length) return;
+        this.chats.push(...chats.slice(-this.maxChats));
 
-        this._chatId++;
+        const overflow = this.chats.length - (this.maxChats - 1);
+        if (overflow > 0) this.chats.splice(0, overflow);
+
+        this._chatId += chats.length;
     };
 
     @action

@@ -60,16 +60,14 @@ export const parseChatSocketMessage = (data: string): ParsedChat[] => {
             }
         }
 
-        const emojiPattern = [...emojis.keys()]
-            .sort((a, b) => b.length - a.length)
-            .map((token) => token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
-            .join('|');
-        const parts = emojiPattern ? message.split(new RegExp(`(${emojiPattern})`, 'g')) : [message];
+        // 메시지 안 이모티콘은 {:키:} 형태이고 extras.emojis 키는 중괄호·콜론이 없는 키다.
+        const parts = emojis.size ? message.split(/(\{:[^:{}]+:\})/) : [message];
         const contentArray: I_CONTENT[] = [];
 
         for (const part of parts) {
             if (!part.trim()) continue;
-            const image = emojis.get(part);
+            const isToken = part.startsWith('{:') && part.endsWith(':}');
+            const image = isToken ? (emojis.get(part.slice(2, -2)) ?? emojis.get(part)) : undefined;
             contentArray.push(image ? { type: 'image', content: image } : { type: 'text', content: part.trim() });
         }
 
