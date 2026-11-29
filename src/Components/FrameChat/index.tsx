@@ -155,7 +155,7 @@ const FrameChat = observer(({ isFullscreen, isPageVisible }: Props) => {
             style={{
                 background: frameBackground && isChatVisible ? chatBackgroundStyle : '',
                 position: isFloating ? 'fixed' : undefined,
-                zIndex: isFloating ? 13000 : undefined,
+                zIndex: isFloating ? 1 : undefined,
                 visibility: isPageVisible ? 'visible' : 'hidden',
                 pointerEvents: isChatVisible ? 'auto' : 'none',
                 paddingLeft: `${frameOffsetX}px`,
@@ -166,7 +166,6 @@ const FrameChat = observer(({ isFullscreen, isPageVisible }: Props) => {
             <ChatVisibilityToggle
                 fontSize={Number(frameFontSize)}
                 side={frameChatPosition === 2 || frameChatPosition === 3 ? 'right' : 'left'}
-                below={frameChatPosition === 0 || frameChatPosition === 2}
                 corner={FRAME_CORNER_ORDER.indexOf(Number(frameChatPosition))}
                 onCycle={() =>
                     mainStore.setSetting(

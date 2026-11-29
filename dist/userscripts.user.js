@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         CHZZK (치지직) - 채팅 스타일러
 // @namespace    https://github.com/bcong
-// @version      20261129192055
+// @version      20261130022938
 // @author       비콩
 // @description  새로운 채팅 환경
 // @license      MIT
@@ -12906,7 +12906,7 @@ img {
               /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: styles$8.Content, children: /* @__PURE__ */ jsxRuntimeExports.jsx(Setting, {}) }),
               /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: styles$8.Version, children: [
                 "빌드 버전: ",
-                "20261129192055"
+                "20261130022938"
               ] })
             ]
           }
@@ -12943,6 +12943,7 @@ img {
       const preAdPlayer = document.querySelector("#preAdPlayerWrapper");
       return playerLayout ?? (preAdPlayer == null ? void 0 : preAdPlayer.parentElement) ?? null;
     };
+    const isChatLivePage = (pathname) => pathname.startsWith("/live/");
     const shouldRenderChat = (hasPlayer, hasSeenPlayer) => hasPlayer || hasSeenPlayer;
     const shouldFloatChat = (hasPlayer) => !hasPlayer;
     const getOverlayChatSide = (left, width, viewportWidth) => left + width / 2 <= viewportWidth / 2 ? "left" : "right";
@@ -12966,24 +12967,55 @@ img {
       Right,
       Visible
     };
-    const ChatVisibilityToggle = ({ fontSize, visible, onToggle, side, corner, below, onCycle, children }) => {
+    const ChatVisibilityToggle = ({ fontSize, visible, onToggle, side, corner, onCycle, children }) => {
       const areaRef = reactExports.useRef(null);
       const buttonRef = reactExports.useRef(null);
       const hideTimer = reactExports.useRef(null);
+      const isControlVisibleRef = reactExports.useRef(false);
       const [isControlVisible, setIsControlVisible] = reactExports.useState(false);
+      const [placement, setPlacement] = reactExports.useState({ mode: "above", top: 0 });
       const buttonSize = Math.max(24, Math.round(fontSize * 1.8));
       const iconSize = Math.max(16, Math.round(fontSize * 1.2));
+      const measurePlacement = reactExports.useCallback(() => {
+        const area = areaRef.current;
+        if (!area) return;
+        const rect = area.getBoundingClientRect();
+        const player = findChatPlayerArea();
+        const bounds = (player == null ? void 0 : player.contains(area)) ? player.getBoundingClientRect() : { top: 0, bottom: window.innerHeight, left: 0, right: window.innerWidth };
+        const needHeight = buttonSize + 2;
+        const needWidth = buttonSize * 2 + 8;
+        const spaceSide = side === "left" ? bounds.right - rect.right : rect.left - bounds.left;
+        const visibleTop = Math.max(bounds.top, rect.top) - rect.top + 4;
+        const top = Math.max(0, Math.min(visibleTop, bounds.bottom - rect.top - buttonSize - 4));
+        const mode = rect.top - bounds.top >= needHeight ? "above" : bounds.bottom - rect.bottom >= needHeight ? "below" : spaceSide >= needWidth ? "beside" : "inside";
+        const nextTop = mode === "beside" || mode === "inside" ? top : 0;
+        setPlacement((prev) => prev.mode === mode && prev.top === nextTop ? prev : { mode, top: nextTop });
+      }, [buttonSize, side]);
+      const getButtonStyle = (index) => {
+        const offset = index * (buttonSize + 4);
+        const vertical = placement.mode === "above" ? { top: -(buttonSize + 2) } : placement.mode === "below" ? { bottom: -(buttonSize + 2) } : { top: placement.top };
+        return {
+          width: buttonSize,
+          height: buttonSize,
+          ...vertical,
+          [side]: placement.mode === "beside" ? `calc(100% + ${offset + 4}px)` : offset,
+          pointerEvents: isControlVisible ? "auto" : "none"
+        };
+      };
       const showControl = reactExports.useCallback(() => {
         if (hideTimer.current !== null) {
           clearTimeout(hideTimer.current);
           hideTimer.current = null;
         }
+        measurePlacement();
+        isControlVisibleRef.current = true;
         setIsControlVisible(true);
-      }, []);
+      }, [measurePlacement]);
       const hideControlLater = reactExports.useCallback(() => {
         if (hideTimer.current !== null) return;
         hideTimer.current = window.setTimeout(() => {
           hideTimer.current = null;
+          isControlVisibleRef.current = false;
           setIsControlVisible(false);
         }, 2e3);
       }, []);
@@ -13000,12 +13032,17 @@ img {
             hideControlLater();
           }
         };
+        const resizeObserver = new ResizeObserver(() => {
+          if (isControlVisibleRef.current) measurePlacement();
+        });
+        if (areaRef.current) resizeObserver.observe(areaRef.current);
         document.addEventListener("mousemove", handleMouseMove);
         return () => {
+          resizeObserver.disconnect();
           document.removeEventListener("mousemove", handleMouseMove);
           if (hideTimer.current !== null) clearTimeout(hideTimer.current);
         };
-      }, [hideControlLater, isControlVisible, showControl]);
+      }, [hideControlLater, isControlVisible, measurePlacement, showControl]);
       return /* @__PURE__ */ jsxRuntimeExports.jsxs(
         "div",
         {
@@ -13037,12 +13074,7 @@ img {
                   isControlVisible ? styles$1.Visible : false,
                   side === "left" ? styles$1.Left : styles$1.Right
                 ),
-                style: {
-                  width: buttonSize,
-                  height: buttonSize,
-                  ...below ? { bottom: -(buttonSize + 2) } : { top: -(buttonSize + 2) },
-                  pointerEvents: isControlVisible ? "auto" : "none"
-                },
+                style: getButtonStyle(0),
                 "aria-label": visible ? "채팅 숨기기" : "채팅 표시",
                 "aria-pressed": visible,
                 title: visible ? "채팅 숨기기" : "채팅 표시",
@@ -13086,13 +13118,7 @@ img {
                   isControlVisible ? styles$1.Visible : false,
                   side === "left" ? styles$1.Left : styles$1.Right
                 ),
-                style: {
-                  width: buttonSize,
-                  height: buttonSize,
-                  ...below ? { bottom: -(buttonSize + 2) } : { top: -(buttonSize + 2) },
-                  [side]: buttonSize + 4,
-                  pointerEvents: isControlVisible ? "auto" : "none"
-                },
+                style: getButtonStyle(1),
                 "aria-label": "채팅 위치 변경",
                 title: "채팅 위치 변경",
                 onMouseEnter: showControl,
@@ -13103,6 +13129,7 @@ img {
                   event.stopPropagation();
                   showControl();
                   onCycle();
+                  requestAnimationFrame(measurePlacement);
                 },
                 children: /* @__PURE__ */ jsxRuntimeExports.jsxs(
                   "svg",
@@ -13265,7 +13292,7 @@ img {
             style: {
               background: frameBackground && isChatVisible ? chatBackgroundStyle : "",
               position: isFloating ? "fixed" : void 0,
-              zIndex: isFloating ? 13e3 : void 0,
+              zIndex: isFloating ? 1 : void 0,
               visibility: isPageVisible ? "visible" : "hidden",
               pointerEvents: isChatVisible ? "auto" : "none",
               paddingLeft: `${frameOffsetX}px`,
@@ -13278,7 +13305,6 @@ img {
               {
                 fontSize: Number(frameFontSize),
                 side: frameChatPosition === 2 || frameChatPosition === 3 ? "right" : "left",
-                below: frameChatPosition === 0 || frameChatPosition === 2,
                 corner: FRAME_CORNER_ORDER.indexOf(Number(frameChatPosition)),
                 onCycle: () => mainStore.setSetting(
                   "frame_chat_position",
@@ -13434,6 +13460,7 @@ img {
         setChatPosition(left, top);
         IsView(true);
       }, []);
+      const toggleSide = corner !== null ? corner === 1 || corner === 2 ? "right" : "left" : getOverlayChatSide(position.left, Number(overlayViewWidth), window.innerWidth);
       const chatsElem = mainStore.chats.slice(-overlayViewCount).map(({ id: id2, username, contentArray, color }) => {
         const background = overlayChatBackground ? `rgba(0, 0, 0, ${overlayViewOpacity}%)` : "";
         const fontSize = `${overlayFontSize}px`;
@@ -13488,7 +13515,6 @@ img {
       });
       const chatBackgroundStyle = `linear-gradient(0deg, rgba(0, 0, 0, ${overlayBackgroundOpacity}%) ${overlayBackgroundArea}%, rgba(0, 0, 0, 0) 100%)`;
       const area = playerArea == null ? void 0 : playerArea.getBoundingClientRect();
-      const toggleSide = corner !== null ? corner === 1 || corner === 2 ? "right" : "left" : getOverlayChatSide(position.left, Number(overlayViewWidth), window.innerWidth);
       const anchorStyle = corner === null ? {
         left: `${position.left - ((area == null ? void 0 : area.left) ?? 0)}px`,
         top: `${position.top - ((area == null ? void 0 : area.top) ?? 0)}px`,
@@ -13513,7 +13539,7 @@ img {
               ...anchorStyle,
               visibility: isPageVisible ? "visible" : "hidden",
               background: overlayBackground && isChatVisible ? chatBackgroundStyle : "",
-              zIndex: playerArea ? 1 : 13e3,
+              zIndex: 1,
               pointerEvents: isChatVisible ? "auto" : "none"
             },
             children: /* @__PURE__ */ jsxRuntimeExports.jsx(
@@ -13522,7 +13548,6 @@ img {
                 fontSize: Number(overlayFontSize),
                 side: toggleSide,
                 corner: corner ?? -1,
-                below: corner !== null ? corner <= 1 : position.top < 40,
                 onCycle: () => setCorner((current) => ((current ?? -1) + 1) % 4),
                 visible: isChatVisible,
                 onToggle: () => setVisibility((current) => ({
@@ -13540,6 +13565,7 @@ img {
     const Chat = observer(() => {
       const mainStore = useMainStore();
       const [isFullscreen, setIsFullscreen] = reactExports.useState(false);
+      const [isLivePage, setIsLivePage] = reactExports.useState(() => isChatLivePage(location.pathname));
       reactExports.useEffect(() => {
         let observedArea = null;
         let observedPlayer = null;
@@ -13554,6 +13580,7 @@ img {
         const playerObserver = new MutationObserver(updateFullscreen);
         const areaObserver = new MutationObserver(updateFullscreen);
         function findPlayer() {
+          setIsLivePage(isChatLivePage(location.pathname));
           const playerArea = findChatPlayerArea();
           if (playerArea !== observedArea) {
             areaObserver.disconnect();
@@ -13592,7 +13619,7 @@ img {
           playerObserver.disconnect();
         };
       }, []);
-      if (!mainStore.setting.get("enable")) return null;
+      if (!mainStore.setting.get("enable") || !isLivePage) return null;
       const isPageVisible = shouldShowFullscreenChat(
         !!mainStore.setting.get("fullscreen_only_chat"),
         isFullscreen

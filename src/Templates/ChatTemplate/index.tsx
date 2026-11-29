@@ -5,6 +5,7 @@ import { observer } from 'mobx-react-lite';
 import { useEffect, useState } from 'react';
 import {
     findChatPlayerArea,
+    isChatLivePage,
     isChatPlayerFullscreen,
     shouldShowFullscreenChat,
 } from '@Utils/chatVisibility';
@@ -12,6 +13,7 @@ import {
 const Chat = observer(() => {
     const mainStore = useMainStore();
     const [isFullscreen, setIsFullscreen] = useState(false);
+    const [isLivePage, setIsLivePage] = useState(() => isChatLivePage(location.pathname));
 
     useEffect(() => {
         let observedArea: Element | null = null;
@@ -35,6 +37,7 @@ const Chat = observer(() => {
         const areaObserver = new MutationObserver(updateFullscreen);
 
         function findPlayer() {
+            setIsLivePage(isChatLivePage(location.pathname));
             const playerArea = findChatPlayerArea();
             if (playerArea !== observedArea) {
                 areaObserver.disconnect();
@@ -77,7 +80,8 @@ const Chat = observer(() => {
         };
     }, []);
 
-    if (!mainStore.setting.get('enable')) return null;
+    // 채팅은 라이브 시청 페이지에만 있으므로 홈·목록의 미리보기 위에 띄우지 않는다.
+    if (!mainStore.setting.get('enable') || !isLivePage) return null;
     const isPageVisible = shouldShowFullscreenChat(
         !!mainStore.setting.get('fullscreen_only_chat'),
         isFullscreen,

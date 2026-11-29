@@ -152,6 +152,14 @@ const OverlayChat = observer(({ isFullscreen, isPageVisible }: Props) => {
         IsView(true);
     }, []);
 
+    // 렌더마다 오버레이 레이아웃을 읽지 않도록 저장된 위치로 방향을 계산한다.
+    const toggleSide =
+        corner !== null
+            ? corner === 1 || corner === 2
+                ? 'right'
+                : 'left'
+            : getOverlayChatSide(position.left, Number(overlayViewWidth), window.innerWidth);
+
     const chatsElem = mainStore.chats.slice(-overlayViewCount).map(({ id, username, contentArray, color }) => {
         const background = overlayChatBackground ? `rgba(0, 0, 0, ${overlayViewOpacity}%)` : '';
         const fontSize = `${overlayFontSize}px`;
@@ -210,13 +218,6 @@ const OverlayChat = observer(({ isFullscreen, isPageVisible }: Props) => {
 
     const chatBackgroundStyle = `linear-gradient(0deg, rgba(0, 0, 0, ${overlayBackgroundOpacity}%) ${overlayBackgroundArea}%, rgba(0, 0, 0, 0) 100%)`;
     const area = playerArea?.getBoundingClientRect();
-    // 렌더마다 오버레이 레이아웃을 읽지 않도록 저장된 위치로 방향을 계산한다.
-    const toggleSide =
-        corner !== null
-            ? corner === 1 || corner === 2
-                ? 'right'
-                : 'left'
-            : getOverlayChatSide(position.left, Number(overlayViewWidth), window.innerWidth);
     const anchorStyle =
         corner === null
             ? {
@@ -243,14 +244,13 @@ const OverlayChat = observer(({ isFullscreen, isPageVisible }: Props) => {
                 ...anchorStyle,
                 visibility: isPageVisible ? 'visible' : 'hidden',
                 background: overlayBackground && isChatVisible ? chatBackgroundStyle : '',
-                zIndex: playerArea ? 1 : 13000,
+                zIndex: 1,
                 pointerEvents: isChatVisible ? 'auto' : 'none',
             }}>
             <ChatVisibilityToggle
                 fontSize={Number(overlayFontSize)}
                 side={toggleSide}
                 corner={corner ?? -1}
-                below={corner !== null ? corner <= 1 : position.top < 40}
                 onCycle={() => setCorner((current) => ((current ?? -1) + 1) % 4)}
                 visible={isChatVisible}
                 onToggle={() =>
