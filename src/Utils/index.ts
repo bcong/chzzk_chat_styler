@@ -101,3 +101,19 @@ export const colors = [
     '#f798f2',
     '#ddfa85',
 ];
+
+// 채팅 한 줄 높이를 글자 크기 기준으로 고정하고, 이모티콘을 그 줄 안에 맞춰 줄 높이가 달라지지 않게 한다.
+export const getChatLineStyle = (fontSize: number) => {
+    const lineHeight = Math.round(fontSize * 1.4);
+    const emojiHeight = Math.round(fontSize * 1.2);
+    return {
+        line: { lineHeight: `${lineHeight}px` },
+        emoji: {
+            width: 'auto',
+            height: `${emojiHeight}px`,
+            marginTop: `${Math.floor((lineHeight - emojiHeight) / 2)}px`,
+            verticalAlign: 'top',
+            objectFit: 'contain' as const,
+        },
+    };
+};

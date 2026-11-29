@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         CHZZK (치지직) - 채팅 스타일러
 // @namespace    https://github.com/bcong
-// @version      20261123000113
+// @version      20261129192055
 // @author       비콩
 // @description  새로운 채팅 환경
 // @license      MIT
@@ -7665,6 +7665,20 @@ img {
         delayedProbe();
       });
     }
+    const getChatLineStyle = (fontSize) => {
+      const lineHeight = Math.round(fontSize * 1.4);
+      const emojiHeight = Math.round(fontSize * 1.2);
+      return {
+        line: { lineHeight: `${lineHeight}px` },
+        emoji: {
+          width: "auto",
+          height: `${emojiHeight}px`,
+          marginTop: `${Math.floor((lineHeight - emojiHeight) / 2)}px`,
+          verticalAlign: "top",
+          objectFit: "contain"
+        }
+      };
+    };
     const ToggleButton$1 = "_ToggleButton_1j7w4_1";
     const Enable = "_Enable_1j7w4_12";
     const Circle = "_Circle_1j7w4_15";
@@ -12892,7 +12906,7 @@ img {
               /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: styles$8.Content, children: /* @__PURE__ */ jsxRuntimeExports.jsx(Setting, {}) }),
               /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: styles$8.Version, children: [
                 "빌드 버전: ",
-                "20261123000113"
+                "20261129192055"
               ] })
             ]
           }
@@ -13163,6 +13177,7 @@ img {
       const chatsElem = mainStore.chats.slice(-frameViewCount).map(({ id: id22, username, contentArray, color }) => {
         const background = frameChatBackground ? `rgba(0, 0, 0, ${frameChatOpacity}%)` : "";
         const fontSize = `${frameFontSize}px`;
+        const lineStyle = getChatLineStyle(Number(frameFontSize));
         const userNameElem = /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: styles$2.Username, children: /* @__PURE__ */ jsxRuntimeExports.jsx(
           "p",
           {
@@ -13175,7 +13190,7 @@ img {
         ) });
         const messageContent = contentArray.map((content, index) => {
           if (content.type === "image") {
-            return /* @__PURE__ */ jsxRuntimeExports.jsx("img", { src: content.content, style: { width: fontSize, height: fontSize } }, index);
+            return /* @__PURE__ */ jsxRuntimeExports.jsx("img", { src: content.content, style: lineStyle.emoji }, index);
           } else {
             return /* @__PURE__ */ jsxRuntimeExports.jsx("p", { style: { fontSize }, children: content.content }, index);
           }
@@ -13205,7 +13220,8 @@ img {
               {
                 className: styles$2.MessageContainer,
                 style: {
-                  background
+                  background,
+                  ...lineStyle.line
                 },
                 children: [
                   showNicknames && userNameElem,
@@ -13421,6 +13437,7 @@ img {
       const chatsElem = mainStore.chats.slice(-overlayViewCount).map(({ id: id2, username, contentArray, color }) => {
         const background = overlayChatBackground ? `rgba(0, 0, 0, ${overlayViewOpacity}%)` : "";
         const fontSize = `${overlayFontSize}px`;
+        const lineStyle = getChatLineStyle(Number(overlayFontSize));
         const userNameElem = /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: styles.Username, children: /* @__PURE__ */ jsxRuntimeExports.jsx(
           "p",
           {
@@ -13433,7 +13450,7 @@ img {
         ) });
         const messageContent = contentArray.map((content, index) => {
           if (content.type === "image") {
-            return /* @__PURE__ */ jsxRuntimeExports.jsx("img", { src: content.content, style: { width: fontSize, height: fontSize } }, index);
+            return /* @__PURE__ */ jsxRuntimeExports.jsx("img", { src: content.content, style: lineStyle.emoji }, index);
           } else {
             return /* @__PURE__ */ jsxRuntimeExports.jsx("p", { style: { fontSize }, children: content.content }, index);
           }
@@ -13456,7 +13473,8 @@ img {
               {
                 className: styles.MessageContainer,
                 style: {
-                  background
+                  background,
+                  ...lineStyle.line
                 },
                 children: [
                   showNicknames && userNameElem,

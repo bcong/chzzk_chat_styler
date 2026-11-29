@@ -3,7 +3,7 @@ import ReactDOM from 'react-dom';
 import styles from './style.module.less';
 import { useMainStore } from '@Stores/index';
 import { observer } from 'mobx-react-lite';
-import { classes } from '@Utils/index';
+import { classes, getChatLineStyle } from '@Utils/index';
 import { findChatPlayerArea, shouldFloatChat, shouldRenderChat } from '@Utils/chatVisibility';
 import ChatVisibilityToggle from '@Components/ChatVisibilityToggle';
 
@@ -60,6 +60,7 @@ const FrameChat = observer(({ isFullscreen, isPageVisible }: Props) => {
     const chatsElem = mainStore.chats.slice(-frameViewCount).map(({ id, username, contentArray, color }) => {
         const background = frameChatBackground ? `rgba(0, 0, 0, ${frameChatOpacity}%)` : '';
         const fontSize = `${frameFontSize}px`;
+        const lineStyle = getChatLineStyle(Number(frameFontSize));
 
         const userNameElem = (
             <div className={styles.Username}>
@@ -75,7 +76,7 @@ const FrameChat = observer(({ isFullscreen, isPageVisible }: Props) => {
 
         const messageContent = contentArray.map((content, index) => {
             if (content.type === 'image') {
-                return <img key={index} src={content.content} style={{ width: fontSize, height: fontSize }} />;
+                return <img key={index} src={content.content} style={lineStyle.emoji} />;
             } else {
                 return (
                     <p style={{ fontSize: fontSize }} key={index}>
@@ -111,6 +112,7 @@ const FrameChat = observer(({ isFullscreen, isPageVisible }: Props) => {
                     className={styles.MessageContainer}
                     style={{
                         background: background,
+                        ...lineStyle.line,
                     }}>
                     {showNicknames && userNameElem}
                     {messageElem}

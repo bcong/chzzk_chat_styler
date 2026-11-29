@@ -3,7 +3,7 @@ import styles from './style.module.less';
 import { useMainStore } from '@Stores/index';
 import { useEffect, useRef, useState } from 'react';
 import ReactDOM from 'react-dom';
-import { classes } from '@Utils/index';
+import { classes, getChatLineStyle } from '@Utils/index';
 import { findChatPlayerArea, getOverlayChatSide } from '@Utils/chatVisibility';
 import ChatVisibilityToggle from '@Components/ChatVisibilityToggle';
 
@@ -155,6 +155,7 @@ const OverlayChat = observer(({ isFullscreen, isPageVisible }: Props) => {
     const chatsElem = mainStore.chats.slice(-overlayViewCount).map(({ id, username, contentArray, color }) => {
         const background = overlayChatBackground ? `rgba(0, 0, 0, ${overlayViewOpacity}%)` : '';
         const fontSize = `${overlayFontSize}px`;
+        const lineStyle = getChatLineStyle(Number(overlayFontSize));
 
         const userNameElem = (
             <div className={styles.Username}>
@@ -170,7 +171,7 @@ const OverlayChat = observer(({ isFullscreen, isPageVisible }: Props) => {
 
         const messageContent = contentArray.map((content, index) => {
             if (content.type === 'image') {
-                return <img key={index} src={content.content} style={{ width: fontSize, height: fontSize }} />;
+                return <img key={index} src={content.content} style={lineStyle.emoji} />;
             } else {
                 return (
                     <p style={{ fontSize: fontSize }} key={index}>
@@ -198,6 +199,7 @@ const OverlayChat = observer(({ isFullscreen, isPageVisible }: Props) => {
                     className={styles.MessageContainer}
                     style={{
                         background: background,
+                        ...lineStyle.line,
                     }}>
                     {showNicknames && userNameElem}
                     {messageElem}
