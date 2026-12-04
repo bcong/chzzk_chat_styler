@@ -47,6 +47,7 @@ export default defineConfig(({ mode }) => {
                     connect: ['chzzk.naver.com'],
                     grant: ['GM_setValue', 'GM_getValue', 'GM_listValues', 'unsafeWindow'],
                     license: 'MIT',
+                    contributionURL: 'https://github.com/sponsors/bcong',
                     downloadURL: 'https://github.com/bcong/chzzk_chat_styler/blob/master/dist/userscripts.user.js',
                     updateURL: 'https://github.com/bcong/chzzk_chat_styler/blob/master/dist/userscripts.user.js'
                 },

@@ -33,3 +33,10 @@
 ![image](https://github.com/user-attachments/assets/635cc8a5-daca-4034-abf7-1134aeed1c43)
 
 **(문제 시 수정 하겠습니다)**
+
+
+## 💖 후원하기
+
+스크립트가 유용했다면 GitHub Sponsors로 후원해 주세요. 금액은 자유입니다.
+
+[![Sponsor](https://img.shields.io/badge/Sponsor-GitHub-ea4aaa?logo=githubsponsors)](https://github.com/sponsors/bcong)
