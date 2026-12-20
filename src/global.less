@@ -48,3 +48,22 @@ img {
     user-select: none;
     -webkit-user-drag: none;
 }
+
+// 치지직은 채팅을 접으면 display: none으로 숨기는데, 목록 높이가 0이 되면 새 채팅을 목록에 넣지 않는다.
+// 접은 동안에도 기록되도록 크기는 유지하고 화면에서만 보이지 않게 한다.
+#aside-chatting[class*='_is_folded_'] {
+    display: flex !important;
+    position: fixed !important;
+    top: 0;
+    right: 0;
+    z-index: -1;
+    height: 100vh;
+    visibility: hidden !important;
+    opacity: 0;
+    pointer-events: none !important;
+
+    // 광고 배너는 원래처럼 접은 동안 표시하지 않는다.
+    > [class*='_banner_'] {
+        display: none !important;
+    }
+}

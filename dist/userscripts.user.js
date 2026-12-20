@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name             CHZZK (치지직) - 채팅 스타일러
 // @namespace        https://github.com/bcong
-// @version          20261204145748
+// @version          20261221034907
 // @author           비콩
 // @description      새로운 채팅 환경
 // @license          MIT
@@ -61,6 +61,20 @@ img {
   -ms-user-select: none;
   user-select: none;
   -webkit-user-drag: none;
+}
+#aside-chatting[class*='_is_folded_'] {
+  display: flex !important;
+  position: fixed !important;
+  top: 0;
+  right: 0;
+  z-index: -1;
+  height: 100vh;
+  visibility: hidden !important;
+  opacity: 0;
+  pointer-events: none !important;
+}
+#aside-chatting[class*='_is_folded_'] > [class*='_banner_'] {
+  display: none !important;
 }
 ._SettingMenu_sp5yj_1 {
   display: flex;
@@ -13030,7 +13044,7 @@ img {
               /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: styles$8.Content, children: /* @__PURE__ */ jsxRuntimeExports.jsx(Setting, {}) }),
               /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: styles$8.Version, children: [
                 "빌드 버전: ",
-                "20261204145748"
+                "20261221034907"
               ] })
             ]
           }
